@@ -27,10 +27,8 @@ public class PlayerMovement : MonoBehaviour
 
         if (direction.magnitude >= 0.1f)
         {
-            // Calcul de l’angle cible
             float targetAngle = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg;
 
-            // Rotation smooth
             float angle = Mathf.SmoothDampAngle(
                 transform.eulerAngles.y,
                 targetAngle,
@@ -40,16 +38,13 @@ public class PlayerMovement : MonoBehaviour
 
             transform.rotation = Quaternion.Euler(0f, angle, 0f);
 
-            // Déplacement horizontal seulement
             Vector3 moveDir = Quaternion.Euler(0f, targetAngle, 0f) * Vector3.forward;
 
-            // On garde Y = 0 pour éviter tout mouvement vertical
             moveDir.y = 0f;
 
             controller.Move(moveDir.normalized * speed * Time.deltaTime);
         }
 
-        // Gérer la gravité SÉPARÉMENT
         if (controller.isGrounded)
         {
             verticalVelocity = -3f;
@@ -59,7 +54,6 @@ public class PlayerMovement : MonoBehaviour
             verticalVelocity += Physics.gravity.y * Time.deltaTime;
         }
 
-        // Appliquer juste la gravité
         controller.Move(new Vector3(0, verticalVelocity, 0) * Time.deltaTime);
     }
 }
